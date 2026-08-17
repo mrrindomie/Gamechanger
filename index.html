@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTG 204 — Environmental Biotechnology & Bioremediation CBT Platform</title>
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --accent: #f59e0b;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --correct: #16a34a;
+            --wrong: #dc2626;
+            --marked: #8b5cf6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .header-badge {
+            background-color: rgba(255,255,255,0.2);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+        }
+
+        main {
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Welcome Screen */
+        .welcome-card {
+            text-align: center;
+            max-width: 700px;
+            margin: 2rem auto;
+        }
+
+        .welcome-card h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.75rem;
+        }
+
+        .welcome-card p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .config-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .config-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .config-group select, .config-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.85rem 1.75rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(15, 118, 110, 0.05);
+        }
+
+        .btn-warning {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        /* Quiz Interface Layout */
+        .quiz-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .quiz-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        .timer-box {
+            background-color: #f1f5f9;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .question-meta {
+            font-size: 0.875rem;
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .option-item {
+            border: 1px solid var(--border);
+            padding: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .option-item:hover {
+            border-color: var(--primary);
+            background-color: #f0fdf4;
+        }
+
+        .option-item.selected {
+            border-color: var(--primary);
+            background-color: #e6f4f1;
+            font-weight: 600;
+        }
+
+        .option-item.correct {
+            border-color: var(--correct);
+            background-color: #f0fdf4;
+            color: var(--correct);
+            font-weight: 600;
+        }
+
+        .option-item.wrong {
+            border-color: var(--wrong);
+            background-color: #fef2f2;
+            color: var(--wrong);
+            font-weight: 600;
+        }
+
+        .option-key {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .option-item.selected .option-key {
+            background: var(--primary);
+            color: white;
+        }
+
+        .quiz-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Question Palette */
+        .palette-title {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+            max-height: 380px;
+            overflow-y: auto;
+            padding-right: 0.25rem;
+        }
+
+        .p-btn {
+            aspect-ratio: 1;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .p-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .p-btn.current {
+            ring: 2px solid var(--primary);
+            outline: 2px solid var(--primary);
+        }
+
+        .p-btn.answered {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .p-btn.marked {
+            background: var(--marked);
+            color: white;
+            border-color: var(--marked);
+        }
+
+        .legend {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .legend-color {
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+        }
+
+        /* Results Screen */
+        .results-summary {
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary) calc(var(--score-pct) * 1%), #e2e8f0 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem auto;
+            position: relative;
+        }
+
+        .score-circle-inner {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .score-pct-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-val {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 0.25rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>BTG 204 CBT Platform</h1>
+        <span class="header-badge">150 Questions Loaded</span>
+    </header>
+
+    <main>
+        <!-- START SCREEN -->
+        <div id="startScreen" class="card welcome-card">
+            <h2>BTG 204 CBT Master Exam</h2>
+            <p>Interactive exam platform covering all 100 Questions on <strong>Bioremediation</strong> and 50 Questions on <strong>Definition & Scope of Environmental Biotechnology</strong>.</p>
+            
+            <div class="config-group">
+                <label for="modeSelect">Select Practice Mode</label>
+                <select id="modeSelect">
+                    <option value="all">Full Exam - All 150 Questions</option>
+                    <option value="bio100">Bioremediation Only (100 Questions)</option>
+                    <option value="intro50">Scope & Definition Only (50 Questions)</option>
+                    <option value="quick30">Quick Practice (30 Random Questions)</option>
+                </select>
+            </div>
+
+            <div class="config-group">
+                <label for="timerSelect">Timer Setup</label>
+                <select id="timerSelect">
+                    <option value="0">No Time Limit (Practice Mode)</option>
+                    <option value="30">30 Minutes</option>
+                    <option value="60" selected>60 Minutes (Standard Exam)</option>
+                    <option value="90">90 Minutes</option>
+                </select>
+            </div>
+
+            <button class="btn" id="startBtn">Start Exam Now &rarr;</button>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quizScreen" class="quiz-layout hidden">
+            <div>
+                <div class="card">
+                    <div class="quiz-header">
+                        <div>
+                            <span class="question-meta" id="sectionLabel">Section A</span>
+                            <h3 id="questionCounter">Question 1 of 150</h3>
+                        </div>
+                        <div class="timer-box" id="timerBox">Time: --:--</div>
+                    </div>
+
+                    <div class="question-text" id="questionText">Loading question...</div>
+
+                    <div class="options-list" id="optionsContainer">
+                        <!-- Options dynamically injected -->
+                    </div>
+
+                    <div class="quiz-nav">
+                        <button class="btn btn-outline" id="prevBtn">&larr; Previous</button>
+                        <button class="btn btn-warning" id="markBtn">Mark for Review</button>
+                        <button class="btn btn-outline" id="nextBtn">Next &rarr;</button>
+                        <button class="btn" id="submitBtn" style="background-color: var(--correct);">Submit Exam</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIDEBAR QUESTION PALETTE -->
+            <div class="card">
+                <div class="palette-title">Question Navigator</div>
+                <div class="palette-grid" id="paletteGrid">
+                    <!-- Palette buttons injected -->
+                </div>
+
+                <div class="legend">
+                    <div class="legend-item"><div class="legend-color" style="background:var(--primary);"></div> Answered</div>
+                    <div class="legend-item"><div class="legend-color" style="background:var(--marked);"></div> Marked for Review</div>
+                    <div class="legend-item"><div class="legend-color" style="background:white; border:1px solid var(--border);"></div> Unanswered</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULTS SCREEN -->
+        <div id="resultScreen" class="card hidden">
+            <div class="results-summary">
+                <h2>Exam Completed!</h2>
+                <p style="color:var(--text-muted); margin-bottom: 2rem;">Here is your performance breakdown</p>
+
+                <div class="score-circle" id="scoreCircle" style="--score-pct: 0;">
+                    <div class="score-circle-inner">
+                        <span class="score-pct-text" id="scorePctText">0%</span>
+                        <span style="font-size:0.75rem; color:var(--text-muted);">FINAL SCORE</span>
+                    </div>
+                </div>
+
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div>Total Questions</div>
+                        <div class="stat-val" id="totalVal">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div>Correct Answers</div>
+                        <div class="stat-val" style="color:var(--correct);" id="correctVal">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div>Incorrect Answers</div>
+                        <div class="stat-val" style="color:var(--wrong);" id="wrongVal">0</div>
+                    </div>
+                </div>
+
+                <div style="display:flex; justify-content:center; gap:1rem;">
+                    <button class="btn btn-outline" id="reviewBtn">Review All Answers</button>
+                    <button class="btn" id="restartBtn">Retake Exam</button>
+                </div>
+            </div>
+
+            <div id="reviewContainer" class="hidden" style="margin-top:2rem; border-top: 1px solid var(--border); padding-top:2rem;">
+                <h3 style="margin-bottom: 1rem;">Detailed Answer Review</h3>
+                <div id="reviewList"></div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const ALL_QUESTIONS = [{"id": 1, "section": "Bioremediation - Intro", "q": "Bioremediation refers to the process of using ______ to remove environmental pollutants.", "opts": ["Chemicals", "Living microorganisms", "Heavy metals", "Machines"], "ans": 1}, {"id": 2, "section": "Bioremediation - Intro", "q": "The main essence of bioremediation is the removal of ______ by microbes for environmental clean-up.", "opts": ["Organic wastes", "Oxygen", "Nutrients", "Water"], "ans": 0}, {"id": 3, "section": "Bioremediation - Intro", "q": "The word \u201cbio\u201d means ______.", "opts": ["Soil", "Chemical", "Living", "Water"], "ans": 2}, {"id": 4, "section": "Bioremediation - Intro", "q": "The word \u201cremediate\u201d means to ______.", "opts": ["Increase pollution", "Solve a problem or bring a site to its original state", "Kill microorganisms", "Produce waste"], "ans": 1}, {"id": 5, "section": "Bioremediation - Intro", "q": "Bioremediation technology using microorganisms was reportedly invented by ______.", "opts": ["Louis Pasteur", "George M. Robinson", "Alexander Fleming", "Robert Koch"], "ans": 1}, {"id": 6, "section": "In Situ Bioremediation", "q": "In situ bioremediation means that contaminated soil or water is ______.", "opts": ["Burned", "Excavated", "Not excavated or removed", "Frozen"], "ans": 2}, {"id": 7, "section": "In Situ Bioremediation", "q": "One major advantage of in situ bioremediation is that it is ______.", "opts": ["More expensive", "Cheaper", "Always faster", "Difficult to apply"], "ans": 1}, {"id": 8, "section": "In Situ Bioremediation", "q": "In situ bioremediation uses harmless microbial organisms to ______ chemicals.", "opts": ["Produce", "Store", "Degrade", "Concentrate"], "ans": 2}, {"id": 9, "section": "In Situ Bioremediation", "q": "In situ bioremediation involves supplying oxygen and ______ to microorganisms.", "opts": ["Plastics", "Nutrients", "Metals", "Salts only"], "ans": 1}, {"id": 10, "section": "In Situ Bioremediation", "q": "In situ bioremediation is applied to contaminants in saturated soils and ______.", "opts": ["Air", "Groundwater", "Rocks only", "Plants"], "ans": 1}, {"id": 11, "section": "In Situ Bioremediation", "q": "How many types of in situ bioremediation are given in the lecture?", "opts": ["One", "Two", "Three", "Four"], "ans": 1}, {"id": 12, "section": "In Situ Bioremediation", "q": "Which of the following is a type of in situ bioremediation?", "opts": ["Land farming", "Intrinsic in situ bioremediation", "Composting", "Biopiles"], "ans": 1}, {"id": 13, "section": "In Situ Bioremediation", "q": "Intrinsic in situ bioremediation depends on the innate capabilities of ______ microbial populations.", "opts": ["Artificial", "Naturally occurring", "Genetically modified only", "Dead"], "ans": 1}, {"id": 14, "section": "In Situ Bioremediation", "q": "Intrinsic in situ bioremediation converts environmental pollutants into ______ forms.", "opts": ["More toxic", "Harmless", "Solid", "Gaseous"], "ans": 1}, {"id": 15, "section": "In Situ Bioremediation", "q": "Engineered in situ bioremediation accelerates the degradation process by enhancing ______ conditions.", "opts": ["Physicochemical", "Political", "Social", "Economic"], "ans": 0}, {"id": 16, "section": "In Situ Bioremediation", "q": "Engineered in situ bioremediation encourages the ______ of microorganisms.", "opts": ["Death", "Growth", "Removal", "Movement"], "ans": 1}, {"id": 17, "section": "In Situ Bioremediation", "q": "Which of the following is an advantage of in situ bioremediation?", "opts": ["Requires excavation", "More expensive", "Does not require excavation of contaminated soils", "Always slow"], "ans": 2}, {"id": 18, "section": "In Situ Bioremediation", "q": "In situ bioremediation gives less chance of contaminating ______ sites.", "opts": ["Other", "Clean", "Agricultural", "Industrial"], "ans": 0}, {"id": 19, "section": "In Situ Bioremediation", "q": "In situ bioremediation can treat ______ volume of soil at once.", "opts": ["A small", "A large", "No", "A fixed"], "ans": 1}, {"id": 20, "section": "In Situ Bioremediation", "q": "A major disadvantage of in situ bioremediation is that it is ______.", "opts": ["Very expensive", "A slow process", "Always toxic", "Impossible to manage"], "ans": 1}, {"id": 21, "section": "In Situ Bioremediation", "q": "In situ bioremediation is described as difficult to ______.", "opts": ["Manage", "Start", "Measure", "Transport"], "ans": 0}, {"id": 22, "section": "In Situ Bioremediation", "q": "In situ bioremediation requires ______ soil.", "opts": ["Compacted", "Uncompacted", "Dry", "Frozen"], "ans": 1}, {"id": 23, "section": "Ex Situ Bioremediation", "q": "Ex situ bioremediation involves the ______ of waste materials for microbial degradation.", "opts": ["Burial", "Removal and collection", "Burning", "Freezing"], "ans": 1}, {"id": 24, "section": "Ex Situ Bioremediation", "q": "The average time frame for ex situ bioremediation is ______ days.", "opts": ["10\u201320", "30\u201340", "60\u201390", "100\u2013120"], "ans": 2}, {"id": 25, "section": "Ex Situ Bioremediation", "q": "Ex situ bioremediation is ______ compared with in situ bioremediation.", "opts": ["Slower", "Faster", "More difficult", "Impossible"], "ans": 1}, {"id": 26, "section": "Ex Situ Bioremediation", "q": "Which of the following can be better controlled in ex situ bioremediation?", "opts": ["Nutrients", "Oxygen", "Moisture", "All of the above"], "ans": 3}, {"id": 27, "section": "Ex Situ Bioremediation", "q": "Ex situ bioremediation is classified into ______ systems.", "opts": ["Two", "Three", "Four", "Five"], "ans": 0}, {"id": 28, "section": "Ex Situ Bioremediation", "q": "The two ex situ systems are ______.", "opts": ["Aerobic and anaerobic", "Solid phase and slurry phase", "Intrinsic and engineered", "Natural and artificial"], "ans": 1}, {"id": 29, "section": "Solid Phase Systems", "q": "Which of the following is a solid phase system?", "opts": ["Biosparging", "Bioventing", "Land farming", "Bioaugmentation"], "ans": 2}, {"id": 30, "section": "Solid Phase Systems", "q": "Land farming involves contaminated soil being ______.", "opts": ["Burned", "Excavated and spread over a prepared bed", "Mixed with air only", "Injected underground"], "ans": 1}, {"id": 31, "section": "Solid Phase Systems", "q": "In land farming, the contaminated soil is periodically ______.", "opts": ["Tilled", "Frozen", "Burned", "Washed"], "ans": 0}, {"id": 32, "section": "Solid Phase Systems", "q": "Land farming continues until the ______ are degraded.", "opts": ["Microorganisms", "Pollutants", "Nutrients", "Soil particles"], "ans": 1}, {"id": 33, "section": "Solid Phase Systems", "q": "Composting involves combining contaminated soil with ______ organic amendments.", "opts": ["Hazardous", "Non-hazardous", "Toxic", "Synthetic"], "ans": 1}, {"id": 34, "section": "Solid Phase Systems", "q": "Which of the following is an example of an organic amendment used in composting?", "opts": ["Manure", "Mercury", "Petrol", "Plastic"], "ans": 0}, {"id": 35, "section": "Solid Phase Systems", "q": "Agricultural wastes can be used in ______.", "opts": ["Biosparging", "Composting", "Bioventing", "Bioaugmentation"], "ans": 1}, {"id": 36, "section": "Solid Phase Systems", "q": "Biopiles are typically used for surface contamination with ______.", "opts": ["Petroleum hydrocarbons", "Oxygen", "Water", "Nitrogen"], "ans": 0}, {"id": 37, "section": "Solid Phase Systems", "q": "Biopiles are a refined version of ______.", "opts": ["Composting", "Land farming", "Biosparging", "Bioventing"], "ans": 1}, {"id": 38, "section": "Solid Phase Systems", "q": "Biopiles help control physical losses of contaminants by ______.", "opts": ["Respiration and digestion", "Leaching and volatilization", "Evaporation and freezing", "Filtration and burning"], "ans": 1}, {"id": 39, "section": "Slurry Phase Systems", "q": "Slurry phase bioremediation is relatively ______ compared with other treatment processes.", "opts": ["Slow", "Rapid", "Impossible", "Expensive only"], "ans": 1}, {"id": 40, "section": "Slurry Phase Systems", "q": "In slurry phase bioremediation, contaminated soil is combined with water in a large tank called a ______.", "opts": ["Fermenter", "Bioreactor", "Incubator", "Digester"], "ans": 1}, {"id": 41, "section": "Slurry Phase Systems", "q": "Which of the following is added to the bioreactor?", "opts": ["Nutrients and oxygen", "Only chemicals", "Only soil", "Only water"], "ans": 0}, {"id": 42, "section": "Slurry Phase Systems", "q": "Conditions in the bioreactor are controlled to create an ______ environment for microorganisms.", "opts": ["Unfavourable", "Optimum", "Toxic", "Dry"], "ans": 1}, {"id": 43, "section": "Slurry Phase Systems", "q": "Which of the following is NOT listed as a slurry phase system in the lecture?", "opts": ["Bioreactors", "Bioventing", "Biosparging", "Land farming"], "ans": 3}, {"id": 44, "section": "Bioreactors", "q": "In bioreactors, soil and water are pumped from a contaminated ______.", "opts": ["Plume", "Farm", "River only", "Bed"], "ans": 0}, {"id": 45, "section": "Bioreactors", "q": "Soil and water are processed through an engineered ______ system.", "opts": ["Containment", "Agricultural", "Natural", "Open-air"], "ans": 0}, {"id": 46, "section": "Bioreactors", "q": "Degradation in a bioreactor is generally ______ than in situ.", "opts": ["Less", "Greater", "Equal", "Impossible"], "ans": 1}, {"id": 47, "section": "Bioreactors", "q": "Greater degradation in a bioreactor is because the contained environment is more ______ and predictable.", "opts": ["Expensive", "Controllable", "Polluted", "Natural"], "ans": 1}, {"id": 48, "section": "Bioventing & Biosparging", "q": "Bioventing employs ______ air flow rates.", "opts": ["High", "Low", "Zero", "Uncontrolled"], "ans": 1}, {"id": 49, "section": "Bioventing & Biosparging", "q": "Bioventing supplies the amount of ______ necessary for degradation.", "opts": ["Oxygen", "Carbon dioxide", "Nitrogen only", "Hydrogen"], "ans": 0}, {"id": 50, "section": "Bioventing & Biosparging", "q": "In bioventing, oxygen and nutrients are supplied through ______.", "opts": ["Pipes only", "Wells", "Rivers", "Tanks"], "ans": 1}, {"id": 51, "section": "Bioventing & Biosparging", "q": "Bioventing stimulates ______ bacteria.", "opts": ["Indigenous", "Dead", "Artificial", "Foreign only"], "ans": 0}, {"id": 52, "section": "Bioventing & Biosparging", "q": "Biosparging involves injecting ______ under pressure.", "opts": ["Water", "Air", "Soil", "Nutrients only"], "ans": 1}, {"id": 53, "section": "Bioventing & Biosparging", "q": "In biosparging, air is injected below the ______ table.", "opts": ["Soil", "Water", "Temperature", "Nutrient"], "ans": 1}, {"id": 54, "section": "Bioventing & Biosparging", "q": "Biosparging increases groundwater ______ concentrations.", "opts": ["Nitrogen", "Oxygen", "Carbon dioxide", "Hydrogen"], "ans": 1}, {"id": 55, "section": "Bioventing & Biosparging", "q": "Biosparging enhances the rate of biological degradation by ______ occurring bacteria.", "opts": ["Artificially", "Naturally", "Genetically", "Chemically"], "ans": 1}, {"id": 56, "section": "Bioaugmentation", "q": "Bioaugmentation involves adding ______ to waste.", "opts": ["Chemicals", "Microbes and organisms", "Heavy metals", "Water only"], "ans": 1}, {"id": 57, "section": "Bioaugmentation", "q": "The purpose of bioaugmentation is to strengthen microbial activity and allow microorganisms to ______ the area.", "opts": ["Pollute", "Decontaminate", "Destroy", "Cover"], "ans": 1}, {"id": 58, "section": "Microorganisms", "q": "Living microorganisms convert complex toxic compounds into ______ by-products.", "opts": ["Toxic", "Harmless", "Dangerous", "Persistent"], "ans": 1}, {"id": 59, "section": "Microorganisms", "q": "Which of the following is a harmless by-product of cellular metabolism mentioned in the lecture?", "opts": ["CO\u2082", "PCB", "TCE", "Chloroform"], "ans": 0}, {"id": 60, "section": "Microorganisms", "q": "Another harmless by-product mentioned is ______.", "opts": ["H\u2082O", "TCE", "PCB", "Hydrocarbon"], "ans": 0}, {"id": 61, "section": "Microorganisms", "q": "Successful use of microorganisms in bioremediation depends partly on understanding their ______.", "opts": ["Colour", "Genetics", "Shape only", "Weight"], "ans": 1}, {"id": 62, "section": "Microorganisms", "q": "Which type of microorganisms can be used for degradation of complex compounds?", "opts": ["Pure", "Mixed", "Genetically engineered", "All of the above"], "ans": 3}, {"id": 63, "section": "Microorganisms", "q": "Which of the following is an aerobic microorganism mentioned in the lecture?", "opts": ["Alcaligenes", "Phanaerochaete only", "None", "TCE"], "ans": 0}, {"id": 64, "section": "Microorganisms", "q": "Which of the following is NOT listed as an aerobic microorganism?", "opts": ["Sphingomonas", "Rhodococcus", "Mycobacterium", "Phanaerochaete chrysosporium"], "ans": 3}, {"id": 65, "section": "Microorganisms", "q": "Anaerobic bacteria are used in the bioremediation of ______ in river sediments.", "opts": ["PCBs", "Oxygen", "Nitrogen", "Water"], "ans": 0}, {"id": 66, "section": "Microorganisms", "q": "Anaerobic bacteria are involved in the dechlorination of ______.", "opts": ["TCE", "CO\u2082", "H\u2082O", "Nitrogen"], "ans": 0}, {"id": 67, "section": "Microorganisms", "q": "Anaerobic bacteria can also be used for the dechlorination of ______.", "opts": ["Chloroform", "Water", "Oxygen", "Manure"], "ans": 0}, {"id": 68, "section": "Microorganisms", "q": "Which of the following is a ligninolytic fungus?", "opts": ["Rhodococcus", "Mycobacterium", "Phanaerochaete chrysosporium", "Alcaligenes"], "ans": 2}, {"id": 69, "section": "Factors Affecting Bioremediation", "q": "Which of the following is a factor affecting bioremediation?", "opts": ["Nutrient availability", "Moisture content", "pH", "All of the above"], "ans": 3}, {"id": 70, "section": "Factors Affecting Bioremediation", "q": "Inorganic nutrients necessary for microbial activity and cell growth include ______.", "opts": ["Nitrogen and phosphorus", "Carbon and sulphur only", "Oxygen and hydrogen", "Calcium and iron only"], "ans": 0}, {"id": 71, "section": "Factors Affecting Bioremediation", "q": "Adding nitrogen to petroleum-contaminated soil can increase the ______ rate.", "opts": ["Cell growth", "Pollution", "Soil loss", "Evaporation"], "ans": 0}, {"id": 72, "section": "Factors Affecting Bioremediation", "q": "Nitrogen can decrease the microbial ______ phase.", "opts": ["Stationary", "Lag", "Death", "Growth"], "ans": 1}, {"id": 73, "section": "Factors Affecting Bioremediation", "q": "Nitrogen helps maintain microbial populations at ______ activity levels.", "opts": ["Low", "High", "Zero", "Unstable"], "ans": 1}, {"id": 74, "section": "Factors Affecting Bioremediation", "q": "Nitrogen can increase the rate of ______ degradation.", "opts": ["Hydrocarbon", "Water", "Oxygen", "Protein only"], "ans": 0}, {"id": 75, "section": "Factors Affecting Bioremediation", "q": "All soil microorganisms require ______ for cell growth and function.", "opts": ["Moisture", "Petroleum", "TCE", "PCB"], "ans": 0}, {"id": 76, "section": "Factors Affecting Bioremediation", "q": "Excess moisture is undesirable because it reduces the amount of available ______.", "opts": ["Nitrogen", "Oxygen", "Water", "Phosphorus"], "ans": 1}, {"id": 77, "section": "Factors Affecting Bioremediation", "q": "Soil pH is important because microbial survival is limited to a certain ______ range.", "opts": ["Temperature", "pH", "Nutrient", "Moisture"], "ans": 1}, {"id": 78, "section": "Factors Affecting Bioremediation", "q": "Soil pH can affect the availability of ______.", "opts": ["Nutrients", "Microbes only", "Water only", "Pollutants only"], "ans": 0}, {"id": 79, "section": "Factors Affecting Bioremediation", "q": "Temperature influences biodegradation by controlling the rate of ______ reactions.", "opts": ["Chemical only", "Enzymatic", "Physical", "Electrical"], "ans": 1}, {"id": 80, "section": "Factors Affecting Bioremediation", "q": "Most bacteria found in soil that degrade petroleum hydrocarbons are ______.", "opts": ["Psychrophiles", "Mesophiles", "Thermophiles", "Halophiles"], "ans": 1}, {"id": 81, "section": "Factors Affecting Bioremediation", "q": "The optimum temperature range given for many soil bacteria is approximately ______.", "opts": ["0\u201310\u00b0C", "10\u201320\u00b0C", "25\u201345\u00b0C", "60\u201380\u00b0C"], "ans": 2}, {"id": 82, "section": "Advantages & Disadvantages", "q": "Bioremediation is considered a ______ process.", "opts": ["Natural", "Artificial", "Mechanical", "Chemical"], "ans": 0}, {"id": 83, "section": "Advantages & Disadvantages", "q": "Bioremediation is useful for the complete destruction of a wide variety of ______.", "opts": ["Contaminants", "Nutrients", "Microorganisms", "Soils"], "ans": 0}, {"id": 84, "section": "Advantages & Disadvantages", "q": "Bioremediation can avoid transferring contaminants from one environmental medium to ______.", "opts": ["Another", "Soil", "Water", "Air"], "ans": 0}, {"id": 85, "section": "Advantages & Disadvantages", "q": "Bioremediation can often be carried out ______.", "opts": ["On site", "Only in laboratories", "Only in factories", "Underwater"], "ans": 0}, {"id": 86, "section": "Advantages & Disadvantages", "q": "Bioremediation can be less expensive than other technologies used for cleaning up ______ waste.", "opts": ["Hazardous", "Agricultural", "Domestic", "Food"], "ans": 0}, {"id": 87, "section": "Advantages & Disadvantages", "q": "Bioremediation is limited to compounds that are ______.", "opts": ["Soluble", "Biodegradable", "Toxic", "Metallic"], "ans": 1}, {"id": 88, "section": "Advantages & Disadvantages", "q": "Not all compounds are susceptible to rapid and ______ degradation.", "opts": ["Partial", "Complete", "Chemical", "Physical"], "ans": 1}, {"id": 89, "section": "Advantages & Disadvantages", "q": "Products of biodegradation may sometimes be more persistent or ______ than the parent compound.", "opts": ["Useful", "Toxic", "Harmless", "Stable"], "ans": 1}, {"id": 90, "section": "Advantages & Disadvantages", "q": "Biological processes are often highly ______.", "opts": ["General", "Specific", "Simple", "Physical"], "ans": 1}, {"id": 91, "section": "Advantages & Disadvantages", "q": "Successful biological processes require suitable microbial populations and appropriate levels of ______.", "opts": ["Nutrients and contaminants", "Water and soil only", "Metals only", "Chemicals only"], "ans": 0}, {"id": 92, "section": "Advantages & Disadvantages", "q": "It is difficult to deduce from bench and pilot-scale studies to ______ field operations.", "opts": ["Small-scale", "Full-scale", "Laboratory", "Chemical"], "ans": 1}, {"id": 93, "section": "Advantages & Disadvantages", "q": "Bioremediation often takes ______ than other treatment options.", "opts": ["Less time", "Longer", "No time", "The same time"], "ans": 1}, {"id": 94, "section": "Bioremediation - Practice", "q": "Which method does NOT require excavation of contaminated soil?", "opts": ["Land farming", "In situ bioremediation", "Composting", "Biopiles"], "ans": 1}, {"id": 95, "section": "Bioremediation - Practice", "q": "Which method involves contaminated soil being spread over a prepared bed?", "opts": ["Biosparging", "Land farming", "Bioventing", "Bioaugmentation"], "ans": 1}, {"id": 96, "section": "Bioremediation - Practice", "q": "Which method involves injecting air below the water table?", "opts": ["Bioventing", "Biosparging", "Land farming", "Composting"], "ans": 1}, {"id": 97, "section": "Bioremediation - Practice", "q": "Which method uses low air flow rates?", "opts": ["Biosparging", "Bioventing", "Composting", "Biopiles"], "ans": 1}, {"id": 98, "section": "Bioremediation - Practice", "q": "Which method involves adding microorganisms to strengthen the degradation process?", "opts": ["Bioaugmentation", "Biosparging", "Land farming", "Biopiles"], "ans": 0}, {"id": 99, "section": "Bioremediation - Practice", "q": "Which method is particularly associated with petroleum hydrocarbon surface contamination?", "opts": ["Biopiles", "Biosparging", "Intrinsic bioremediation", "Bioaugmentation"], "ans": 0}, {"id": 100, "section": "Bioremediation - Practice", "q": "Which of the following best summarizes bioremediation?", "opts": ["Use of chemicals to move pollutants", "Use of living microorganisms to remove or degrade environmental pollutants", "Burning contaminated soil", "Removing all microorganisms from polluted environments"], "ans": 1}, {"id": 101, "section": "Intro to Env Biotech", "q": "Environmental biotechnology refers to the use of microorganisms and other living systems to:", "opts": ["Increase industrial production", "Solve environmental problems", "Produce only pharmaceutical drugs", "Increase population growth"], "ans": 1}, {"id": 102, "section": "Intro to Env Biotech", "q": "Which of the following is an example of a problem addressed by environmental biotechnology?", "opts": ["Oil spill clean-up", "Building construction", "Road transportation", "Population census"], "ans": 0}, {"id": 103, "section": "Intro to Env Biotech", "q": "Environmental biotechnology can be used for the detoxification of:", "opts": ["Pollutants", "Food", "Clothes", "Buildings"], "ans": 0}, {"id": 104, "section": "Intro to Env Biotech", "q": "Environmental biotechnology is an approach of biotechnology for controlling environmental issues involving:", "opts": ["Air only", "Water only", "Soil only", "Air, water and soil"], "ans": 3}, {"id": 105, "section": "Intro to Env Biotech", "q": "The ultimate purpose of controlling environmental issues through environmental biotechnology is for the betterment of:", "opts": ["Industries", "Mankind", "Microorganisms", "Plants only"], "ans": 1}, {"id": 106, "section": "Intro to Env Biotech", "q": "Environmental biotechnology involves the use of microbes, plants or their products for environmental:", "opts": ["Cleaning, restoration and protection", "Construction and transportation", "Mining and drilling", "Heating and cooling"], "ans": 0}, {"id": 107, "section": "Intro to Env Biotech", "q": "Which of the following is NOT mentioned as a use of microbes, plants or their products in environmental biotechnology?", "opts": ["Environmental cleaning", "Environmental restoration", "Environmental protection", "Road construction"], "ans": 3}, {"id": 108, "section": "Intro to Env Biotech", "q": "Environmental biotechnology is used to detect, analyze, remediate and ______ contaminants.", "opts": ["Produce", "Monitor", "Manufacture", "Transport"], "ans": 1}, {"id": 109, "section": "Intro to Env Biotech", "q": "Environmental contaminants may be released due to different:", "opts": ["Anthropogenic activities", "Natural colours", "Educational activities", "Sporting activities"], "ans": 0}, {"id": 110, "section": "Intro to Env Biotech", "q": "The term \u201canthropogenic activities\u201d in the handout is associated with activities that lead to the release of:", "opts": ["Contaminants", "Nutrients", "Vitamins", "Hormones"], "ans": 0}, {"id": 111, "section": "Key Objectives", "q": "One major objective of environmental biotechnology is to control contaminants:", "opts": ["After they disappear", "At the source level before they enter the environment", "Only in laboratories", "Only in plants"], "ans": 1}, {"id": 112, "section": "Key Objectives", "q": "Which objective involves dealing with contaminants after they have entered the environment?", "opts": ["Controlling contaminants at source", "Remediating contaminants", "Increasing contamination", "Producing contaminants"], "ans": 1}, {"id": 113, "section": "Key Objectives", "q": "Environmental biotechnology aims to develop ______ approaches for testing, analysis and detection of contaminants.", "opts": ["Expensive", "Chemical", "Eco-friendly", "Industrial"], "ans": 2}, {"id": 114, "section": "Key Objectives", "q": "How many major objectives of environmental biotechnology are specifically listed in the handout?", "opts": ["Two", "Three", "Four", "Five"], "ans": 1}, {"id": 115, "section": "Key Objectives", "q": "Which of the following is NOT one of the major objectives listed?", "opts": ["Controlling contaminants at the source", "Remediating contaminants", "Developing eco-friendly approaches", "Increasing industrial pollution"], "ans": 3}, {"id": 116, "section": "Major Aims", "q": "The overall major aim of environmental biotechnology is to apply biotechnology for:", "opts": ["Environmental protection", "Increasing pollution", "Industrial expansion only", "Population increase"], "ans": 0}, {"id": 117, "section": "Major Aims", "q": "Environmental biotechnology aims at maintaining:", "opts": ["Industrial growth", "Ecological integrity", "Population growth", "Chemical production"], "ans": 1}, {"id": 118, "section": "Major Aims", "q": "Environmental biotechnology promotes:", "opts": ["Unsustainable development", "Sustainable development", "Industrial pollution", "Environmental destruction"], "ans": 1}, {"id": 119, "section": "Major Aims", "q": "Which combination correctly represents the major aim of environmental biotechnology?", "opts": ["Pollution, contamination and destruction", "Environmental protection, ecological integrity and sustainable development", "Industrialization, population growth and pollution", "Mining, drilling and transportation"], "ans": 1}, {"id": 120, "section": "Scope of Env Biotech", "q": "Increasing population increases the necessity to fulfil people's demands for:", "opts": ["Food, shelter and clothes", "Cars, phones and computers", "Gold, silver and diamonds", "Roads, bridges and airports"], "ans": 0}, {"id": 121, "section": "Scope of Env Biotech", "q": "Which of the following is NOT specifically mentioned as a demand resulting from increasing population?", "opts": ["Food", "Shelter", "Clothes", "Cars"], "ans": 3}, {"id": 122, "section": "Scope of Env Biotech", "q": "To fulfil increasing population demands, development in the ______ sectors is continuously increasing.", "opts": ["Industrial", "Agricultural only", "Educational", "Sporting"], "ans": 0}, {"id": 123, "section": "Scope of Env Biotech", "q": "Continuous industrial development has created a lot of changes in the:", "opts": ["Environment", "Human genome", "Solar system", "Oceans only"], "ans": 0}, {"id": 124, "section": "Scope of Env Biotech", "q": "Industrial development can simultaneously lead to pollution of:", "opts": ["Air only", "Water only", "Soil only", "Air, water and soil"], "ans": 3}, {"id": 125, "section": "Scope of Env Biotech", "q": "There is an urgent need for an ______ technique to protect the environment from contaminants.", "opts": ["Expensive", "Eco-friendly", "Industrial", "Mechanical"], "ans": 1}, {"id": 126, "section": "Scope of Env Biotech", "q": "Environmental biotechnology has an important role in solving environmental problems:", "opts": ["Inefficiently", "Efficiently", "Temporarily only", "Accidentally"], "ans": 1}, {"id": 127, "section": "Scope of Env Biotech", "q": "According to the handout, environmental biotechnology helps to keep the ______ safe.", "opts": ["Past", "Present only", "Future", "Industry only"], "ans": 2}, {"id": 128, "section": "Disciplines Involved", "q": "Environmental biotechnology is described as an ______ approach.", "opts": ["Isolated", "Integrated", "Traditional", "Mechanical"], "ans": 1}, {"id": 129, "section": "Disciplines Involved", "q": "Which of the following disciplines is involved in environmental biotechnology?", "opts": ["Biochemistry", "Astronomy", "History", "Literature"], "ans": 0}, {"id": 130, "section": "Disciplines Involved", "q": "Which of the following is NOT listed as a discipline involved in environmental biotechnology?", "opts": ["Microbiology", "Molecular biology", "Ecology", "Geography"], "ans": 3}, {"id": 131, "section": "Disciplines Involved", "q": "Which discipline deals directly with microorganisms and is listed as part of environmental biotechnology?", "opts": ["Microbiology", "History", "Economics", "Geography"], "ans": 0}, {"id": 132, "section": "Disciplines Involved", "q": "Which of the following is included among the disciplines integrated into environmental biotechnology?", "opts": ["Environmental engineering", "Political science", "Law", "Accounting"], "ans": 0}, {"id": 133, "section": "Disciplines Involved", "q": "Molecular biology is one of the disciplines included in:", "opts": ["Environmental biotechnology", "Environmental pollution only", "Industrial chemistry only", "Agriculture only"], "ans": 0}, {"id": 134, "section": "Disciplines Involved", "q": "Ecology is listed in the handout as a discipline involved in:", "opts": ["Environmental biotechnology", "Civil engineering", "Medicine", "Accounting"], "ans": 0}, {"id": 135, "section": "Disciplines Involved", "q": "How many major disciplines are specifically mentioned as being integrated into environmental biotechnology?", "opts": ["Three", "Four", "Five", "Six"], "ans": 2}, {"id": 136, "section": "Disciplines Involved", "q": "Which option contains ONLY disciplines mentioned in the handout?", "opts": ["Biochemistry, microbiology, environmental engineering, molecular biology and ecology", "Physics, mathematics, history, economics and law", "Chemistry, geography, physics, medicine and law", "Agriculture, accounting, sociology, physics and economics"], "ans": 0}, {"id": 137, "section": "Env Biotech - Practice", "q": "Which of the following best describes environmental biotechnology?", "opts": ["The study of environmental history", "The use of living systems to solve environmental problems", "The study of industrial machines", "The production of synthetic chemicals"], "ans": 1}, {"id": 138, "section": "Env Biotech - Practice", "q": "Which of the following is the BEST example of environmental biotechnology from the handout?", "opts": ["Clean-up of oil spills", "Construction of bridges", "Production of vehicles", "Building houses"], "ans": 0}, {"id": 139, "section": "Env Biotech - Practice", "q": "A major function of environmental biotechnology is the remediation of:", "opts": ["Contaminants", "Buildings", "Roads", "Machines"], "ans": 0}, {"id": 140, "section": "Env Biotech - Practice", "q": "Which sequence correctly represents the activities environmental biotechnology can perform on contaminants?", "opts": ["Detect \u2192 analyze \u2192 remediate \u2192 monitor", "Produce \u2192 sell \u2192 transport \u2192 export", "Build \u2192 destroy \u2192 repair \u2192 sell", "Collect \u2192 manufacture \u2192 package \u2192 distribute"], "ans": 0}, {"id": 141, "section": "Env Biotech - Practice", "q": "Environmental biotechnology seeks to protect the environment from:", "opts": ["Contaminants", "Food", "Shelter", "Clothes"], "ans": 0}, {"id": 142, "section": "Env Biotech - Practice", "q": "Which of the following best explains why the scope of environmental biotechnology is wide?", "opts": ["It integrates several disciplines and addresses environmental safety", "It deals with only microorganisms", "It deals with only soil", "It is limited to oil spills"], "ans": 0}, {"id": 143, "section": "Env Biotech - Practice", "q": "Which of the following environmental components is NOT included in the handout's discussion?", "opts": ["Air", "Water", "Soil", "Moon"], "ans": 3}, {"id": 144, "section": "Env Biotech - Practice", "q": "Environmental biotechnology can contribute to environmental safety by providing:", "opts": ["Eco-friendly approaches", "More pollutants", "More industrial waste", "Environmental destruction"], "ans": 0}, {"id": 145, "section": "Env Biotech - Practice", "q": "Which of the following statements is TRUE according to the handout?", "opts": ["Environmental biotechnology deals only with air pollution.", "Environmental biotechnology uses living systems to address environmental problems.", "Environmental biotechnology promotes environmental destruction.", "Environmental biotechnology is limited to molecular biology."], "ans": 1}, {"id": 146, "section": "Env Biotech - Practice", "q": "Which of the following is the correct relationship between increasing population and environmental biotechnology?", "opts": ["Increasing population reduces environmental problems.", "Increasing population increases demands and industrial development, contributing to environmental pollution.", "Increasing population has no effect on the environment.", "Increasing population eliminates the need for environmental biotechnology."], "ans": 1}, {"id": 147, "section": "Env Biotech - Practice", "q": "The contaminants addressed by environmental biotechnology may be associated with:", "opts": ["Different anthropogenic activities", "Only natural rainfall", "Only animals", "Only plants"], "ans": 0}, {"id": 148, "section": "Env Biotech - Practice", "q": "Which of the following is a source-level approach mentioned in the objectives?", "opts": ["Controlling contaminants before they enter the environment", "Waiting until contaminants spread", "Ignoring contaminants", "Increasing contaminants"], "ans": 0}, {"id": 149, "section": "Env Biotech - Practice", "q": "Which of the following represents an eco-friendly activity in environmental biotechnology?", "opts": ["Testing, analysis and detection of contaminants", "Increasing pollution", "Releasing contaminants", "Destroying ecosystems"], "ans": 0}, {"id": 150, "section": "Env Biotech - Practice", "q": "Environmental biotechnology is important because it can help:", "opts": ["Protect the environment and promote sustainable development", "Increase environmental contamination", "Prevent all industrial development", "Eliminate all microorganisms"], "ans": 0}];
+
+        let activeQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = {};
+        let markedForReview = new Set();
+        let timerInterval = null;
+        let timeRemaining = 0;
+
+        // DOM elements
+        const startScreen = document.getElementById('startScreen');
+        const quizScreen = document.getElementById('quizScreen');
+        const resultScreen = document.getElementById('resultScreen');
+        
+        const modeSelect = document.getElementById('modeSelect');
+        const timerSelect = document.getElementById('timerSelect');
+        const startBtn = document.getElementById('startBtn');
+        
+        const questionCounter = document.getElementById('questionCounter');
+        const sectionLabel = document.getElementById('sectionLabel');
+        const timerBox = document.getElementById('timerBox');
+        const questionText = document.getElementById('questionText');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const paletteGrid = document.getElementById('paletteGrid');
+
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const markBtn = document.getElementById('markBtn');
+        const submitBtn = document.getElementById('submitBtn');
+
+        startBtn.addEventListener('click', startQuiz);
+        prevBtn.addEventListener('click', () => navigate(currentIndex - 1));
+        nextBtn.addEventListener('click', () => navigate(currentIndex + 1));
+        markBtn.addEventListener('click', toggleMarkReview);
+        submitBtn.addEventListener('click', () => confirm('Are you sure you want to submit your CBT exam?') && submitQuiz());
+        document.getElementById('restartBtn').addEventListener('click', () => location.reload());
+        document.getElementById('reviewBtn').addEventListener('click', toggleReview);
+
+        function startQuiz() {
+            const mode = modeSelect.value;
+            if (mode === 'all') {
+                activeQuestions = [...ALL_QUESTIONS];
+            } else if (mode === 'bio100') {
+                activeQuestions = ALL_QUESTIONS.filter(q => q.id <= 100);
+            } else if (mode === 'intro50') {
+                activeQuestions = ALL_QUESTIONS.filter(q => q.id > 100);
+            } else if (mode === 'quick30') {
+                activeQuestions = [...ALL_QUESTIONS].sort(() => 0.5 - Math.random()).slice(0, 30);
+            }
+
+            userAnswers = {};
+            markedForReview.clear();
+            currentIndex = 0;
+
+            startScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            setupTimer(parseInt(timerSelect.value));
+            renderPalette();
+            loadQuestion(0);
+        }
+
+        function setupTimer(minutes) {
+            if (minutes <= 0) {
+                timerBox.textContent = "Mode: Untimed";
+                return;
+            }
+
+            timeRemaining = minutes * 60;
+            updateTimerDisplay();
+
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    alert('Time is up! Submitting your exam automatically.');
+                    submitQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const m = Math.floor(timeRemaining / 60).toString().padStart(2, '0');
+            const s = (timeRemaining % 60).toString().padStart(2, '0');
+            timerBox.textContent = `Time: ${m}:${s}`;
+        }
+
+        function loadQuestion(index) {
+            if (index < 0 || index >= activeQuestions.length) return;
+            currentIndex = index;
+
+            const q = activeQuestions[currentIndex];
+            questionCounter.textContent = `Question ${currentIndex + 1} of ${activeQuestions.length}`;
+            sectionLabel.textContent = q.section || "BTG 204 CBT";
+            questionText.textContent = `${currentIndex + 1}. ${q.q}`;
+
+            optionsContainer.innerHTML = '';
+            const labels = ['A', 'B', 'C', 'D'];
+
+            q.opts.forEach((optText, optIdx) => {
+                const optDiv = document.createElement('div');
+                optDiv.className = 'option-item';
+                if (userAnswers[q.id] === optIdx) {
+                    optDiv.classList.add('selected');
+                }
+
+                optDiv.innerHTML = `
+                    <div class="option-key">${labels[optIdx]}</div>
+                    <div>${optText}</div>
+                `;
+
+                optDiv.addEventListener('click', () => selectAnswer(q.id, optIdx));
+                optionsContainer.appendChild(optDiv);
+            });
+
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === activeQuestions.length - 1;
+
+            updatePalette();
+        }
+
+        function selectAnswer(questionId, optionIndex) {
+            userAnswers[questionId] = optionIndex;
+            loadQuestion(currentIndex);
+        }
+
+        function toggleMarkReview() {
+            const qId = activeQuestions[currentIndex].id;
+            if (markedForReview.has(qId)) {
+                markedForReview.delete(qId);
+            } else {
+                markedForReview.add(qId);
+            }
+            updatePalette();
+        }
+
+        function navigate(index) {
+            loadQuestion(index);
+        }
+
+        function renderPalette() {
+            paletteGrid.innerHTML = '';
+            activeQuestions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'p-btn';
+                btn.textContent = idx + 1;
+                btn.addEventListener('click', () => loadQuestion(idx));
+                paletteGrid.appendChild(btn);
+            });
+        }
+
+        function updatePalette() {
+            const buttons = paletteGrid.querySelectorAll('.p-btn');
+            activeQuestions.forEach((q, idx) => {
+                const btn = buttons[idx];
+                btn.className = 'p-btn';
+
+                if (idx === currentIndex) btn.classList.add('current');
+                if (userAnswers[q.id] !== undefined) btn.classList.add('answered');
+                if (markedForReview.has(q.id)) btn.classList.add('marked');
+            });
+        }
+
+        function submitQuiz() {
+            if (timerInterval) clearInterval(timerInterval);
+
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            let correctCount = 0;
+            activeQuestions.forEach(q => {
+                if (userAnswers[q.id] === q.ans) correctCount++;
+            });
+
+            const pct = Math.round((correctCount / activeQuestions.length) * 100);
+
+            document.getElementById('totalVal').textContent = activeQuestions.length;
+            document.getElementById('correctVal').textContent = correctCount;
+            document.getElementById('wrongVal').textContent = activeQuestions.length - correctCount;
+            document.getElementById('scorePctText').textContent = `${pct}%`;
+            document.getElementById('scoreCircle').style.setProperty('--score-pct', pct);
+
+            renderReview();
+        }
+
+        function renderReview() {
+            const reviewList = document.getElementById('reviewList');
+            reviewList.innerHTML = '';
+
+            const labels = ['A', 'B', 'C', 'D'];
+
+            activeQuestions.forEach((q, idx) => {
+                const card = document.createElement('div');
+                card.style.padding = '1rem';
+                card.style.border = '1px solid var(--border)';
+                card.style.borderRadius = '8px';
+                card.style.marginBottom = '1rem';
+
+                const userAns = userAnswers[q.id];
+                const isCorrect = userAns === q.ans;
+
+                let statusBadge = isCorrect 
+                    ? `<span style="color:var(--correct); font-weight:bold;">[Correct]</span>`
+                    : `<span style="color:var(--wrong); font-weight:bold;">[Incorrect]</span>`;
+
+                let userAnsText = userAns !== undefined ? `${labels[userAns]}. ${q.opts[userAns]}` : 'Not Answered';
+                let correctAnsText = `${labels[q.ans]}. ${q.opts[q.ans]}`;
+
+                card.innerHTML = `
+                    <div style="font-weight:bold; margin-bottom:0.5rem;">${idx + 1}. ${q.q} ${statusBadge}</div>
+                    <div style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.25rem;">Your Answer: <strong style="color:${isCorrect ? 'var(--correct)' : 'var(--wrong)'}">${userAnsText}</strong></div>
+                    <div style="font-size:0.9rem; color:var(--correct);">Correct Answer: <strong>${correctAnsText}</strong></div>
+                `;
+
+                reviewList.appendChild(card);
+            });
+        }
+
+        function toggleReview() {
+            const container = document.getElementById('reviewContainer');
+            container.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
